@@ -27,6 +27,17 @@ On Linux, create the environment with `python3.12 -m venv .venv` and use `.venv/
 
 The [health endpoint](http://127.0.0.1:8000/health) returns `{"status":"ok","mode":"simulation"}` on a healthy instance. The [OpenAPI schema](http://127.0.0.1:8000/openapi.json) and dashboard are served locally and work offline after installation.
 
+## Optional language assistance
+
+The default app works without a model. Optional model assistance uses **Groq Free** with the server-side environment variable `GROQ_API_KEY`. Use synthetic inputs only and keep billing disabled. Configure the optional key in the Render dashboard. [Render deployment](RENDER_SETUP.md)
+
+- **Rule-based** is the live summary during playback. Neither stepping nor opening a tab contacts Groq. After processing at least one frame, use **Intelligence → Generate AI summary** to pause and compose a sentence for that snapshot, or ask for a summary. Advancing resets the summary to the latest local counts.
+- **AI-composed** means Groq's `openai/gpt-oss-20b` selected wording and emphasis from verified phrases. Only aggregate options and frame counts are sent for summaries. The server checks every choice, renders one sentence and attaches the local source frames.
+- **AI-interpreted** means the model classified a conversational question such as “Does anything still need my attention?” The question text may be sent to Groq, including labels typed into it. Keep personal or sensitive information out of the demo. The server derives filters locally and retrieves facts and citations from one run. Standard queries like “How many visits for V-101?” use local rules directly.
+- **Rule-based · AI fallback** indicates that local rules handled a failed, invalid, busy or rate-limited request. If local rules cannot interpret a question, the UI lists supported formats. A loss of smoke or presence evidence leaves physical status unverified.
+
+The optional provider has a four-second deadline, one concurrent request, up to six attempts per rolling minute and 60 per rolling day **per process**. Failed transport or service requests pause attempts for 15 seconds, or 60 seconds after HTTP 429. Successful selections are cached in memory for five minutes, keyed by run, processed cursor and request. Limits and cache reset on restart. Provider quotas can be lower. No model call writes the archive, advances playback or changes a policy decision.
+
 ## API and data
 
 For Render setup, see [Render deployment](RENDER_SETUP.md).
@@ -44,6 +55,7 @@ For Render setup, see [Render deployment](RENDER_SETUP.md).
 | GET | `/api/runs/{run_id}/events` | Chronological activity and incident transitions, paged by `limit` and `offset` |
 | GET | `/api/runs/{run_id}/alerts` | Active and resolved alerts, paged in trigger order |
 | GET | `/api/runs/{run_id}/summary` | One-sentence session summary and source references |
+| POST | `/api/runs/{run_id}/summary` | Explicit optional AI composition or the deterministic summary, with source and cursor |
 | POST | `/api/runs/{run_id}/ask` | Ask a supported question about the processed evidence |
 
 The `object` filter matches literal, case-insensitive text in an extracted type, descriptor or track ID. Use `object_type` for an exact category such as `truck`, and `q` for literal caption search. Time bounds are inclusive and compared in UTC. Results include the supplied offset timestamp and the UTC timestamp. A cursor retry returns the original stored frame and the current run cursor. A stale cursor with a conflicting operation or payload returns HTTP 409.
@@ -105,3 +117,29 @@ The benchmark feeds the same 28 synthetic frames to both methods. The stateless 
 | V-102 visit count, expected 1 | 2 | 1 |
 
 These counts measure agreement with the specified policy on three synthetic scenarios. They provide no estimate of real-world visual detection accuracy. Timing printed by the benchmark covers sequential contextual ingestion with SQLite on the local machine and varies by run.
+
+## Offline Agent Evaluation
+
+Open **Intelligence → Agent Evaluation** and choose **Original** or **Holdout**. The panel reads a saved aggregate from `app/static/evaluation.json`. It never runs an experiment, accesses the current session or calls an AI provider. The eight test-only scenarios in `tests/holdout/scenarios/` stay out of the live scenario menu. The separate `tests/holdout/expected.json` specifies 16 incident episodes and six labeled truck visit counts before scoring.
+
+Run both comparisons locally with the first command. Use the second only when intentionally replacing the displayed measurements with a new run.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m tests.evaluation
+.\.venv\Scripts\python.exe -B -m tests.evaluation --write
+```
+
+Both paths use the original caption extractor. An incident matches by rule, label, zone and frame interval. The first qualifying emission at or after the target counts as detected. Later first matches also count as late. Earlier emissions are premature, additional qualifying emissions are duplicates and unmatched emissions count as false under this policy. Citation coverage checks that the trigger frame is present, timestamps match and no future sources are cited. Visit correctness counts exact matches per labeled truck, including a parked truck with no observed entry.
+
+| Holdout · 76 synthetic frames | Stateless | Contextual |
+|---|---:|---:|
+| Alerts | 49 | 15 |
+| Detected / expected | 15 / 16 | 15 / 16 |
+| On time / late / missed | 14 / 1 / 1 | 14 / 1 / 1 |
+| Premature / duplicate / false | 12 / 11 / 11 | 0 / 0 / 0 |
+| Alerts with valid citations | 49 / 49 | 15 / 15 |
+| Correct visit counts | 2 / 6 | 6 / 6 |
+
+Both methods detected Loading Bay smoke one frame late and missed Garage smoke in the varied-language case. The extractor missed phrases such as “Smoke hangs over the Loading Bay” and “Smoke spreads through Garage”. Memory reduced repeated alerts but could not recover missing observations.
+
+The evaluator uses five sequential passes per dataset with a fresh SQLite database each pass. It checks for identical counts, triggers and visit counts across passes and reports one set of counts. Timing uses all per-frame samples. The contextual path includes SQLite writes, while the stateless path measures only local cue processing. The 95th percentile uses nearest rank. Startup, HTTP, browser, scoring and model calls are excluded. These small, purpose-written challenges exercise policy boundaries. They cannot establish deployment capacity or accuracy on real footage.

@@ -8,6 +8,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/static/styles.css">
   <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/evaluation.js"></script>
 </head>
 <body>
 <header>
@@ -64,7 +65,44 @@
   </section>
   <section id="intelligence" aria-label="Intelligence" hidden>
     <div class="heading"><h1>Intelligence</h1><button class="secondary-play"></button></div>
-    <div class="panel summary"><h2 data-icon="pulse">Session summary</h2><p id="summary"></p><details><summary>Source frames</summary><div class="refs" id="summary-refs"></div></details></div>
+    <div class="panel summary">
+      <div class="summary-head">
+        <h2 data-icon="pulse">Session summary</h2>
+        <span id="summary-source" class="origin" role="status"></span>
+        <button id="compose" class="link" hidden title="Compose from processed facts with Groq. Playback will pause.">Generate AI summary</button>
+      </div>
+      <p id="summary" aria-live="polite"></p>
+      <details><summary>Source frames</summary><div class="refs" id="summary-refs"></div></details>
+    </div>
+    <details id="evaluation" class="panel">
+      <summary>
+        <span class="eval-title" data-icon="speed">Agent Evaluation</span>
+        <span class="eval-tag">Offline benchmark</span>
+      </summary>
+      <div id="eval-content">
+        <div id="eval-message" role="status">Loading offline measurements…</div>
+        <div id="eval-report" hidden>
+          <div class="eval-tools">
+            <div id="eval-sets" role="group" aria-label="Evaluation dataset"></div>
+            <span id="eval-scope"></span>
+          </div>
+          <div class="eval-grid">
+            <div>
+              <h3>Alerts emitted</h3>
+              <div id="eval-bars"></div>
+              <h3>Contextual processing</h3>
+              <div class="eval-latency"><strong id="eval-mean"></strong> ms/frame <span id="eval-p95"></span></div>
+              <p id="eval-timing"></p>
+            </div>
+            <table aria-label="Offline comparison of reasoning methods">
+              <thead><tr><th scope="col">Measure</th><th scope="col">Stateless</th><th scope="col">Contextual</th></tr></thead>
+              <tbody id="eval-rows"></tbody>
+            </table>
+          </div>
+          <div class="eval-foot"><span>Offline synthetic runs only · Excludes the current session</span><span id="eval-system"></span></div>
+        </div>
+      </div>
+    </details>
     <div class="panel">
       <div class="bar filters">
         <h2>Activity & incidents</h2>
@@ -90,7 +128,7 @@
 </main>
 <footer>
   <div id="answer" class="panel" hidden>
-    <div class="bar"><h2 id="answer-heading">Ask analyst</h2><button class="icon close" data-icon="close" title="Close answer" aria-label="Close answer"></button></div>
+    <div class="bar"><div class="summary-head"><h2 id="answer-heading">Ask analyst</h2><span id="answer-source" class="origin"></span></div><button class="icon close" data-icon="close" title="Close answer" aria-label="Close answer"></button></div>
     <div id="reply" role="status"></div><div id="suggestions"></div>
   </div>
   <form id="ask">

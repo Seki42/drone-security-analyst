@@ -1,0 +1,165 @@
+{
+  "scenario_id": "returning_trucks",
+  "title": "Similar trucks with independent returns",
+  "description": "Similar trucks with independent returns at a fictional logistics property.",
+  "property_timezone": "Asia/Kolkata",
+  "source": "synthetic_holdout_text_frames",
+  "frames": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-30T10:24:00+05:30",
+      "caption": "A silver truck [T-701] enters Main Gate.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 84
+      }
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-30T10:24:10+05:30",
+      "caption": "A silver truck [T-701] enters Main Gate.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 83
+      }
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-30T10:24:20+05:30",
+      "caption": "The silver truck [T-701] is parked at Parking.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 82
+      }
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-30T10:24:30+05:30",
+      "caption": "A silver truck [T-701] exits Main Gate.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 81
+      }
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-30T10:24:40+05:30",
+      "caption": "A silver truck [T-702] enters Main Gate.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 80
+      }
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-30T10:24:50+05:30",
+      "caption": "Truck [T-701] arrives at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 79
+      }
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-12-30T10:25:00+05:30",
+      "caption": "Truck [T-702] leaves Main Gate.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 78
+      }
+    },
+    {
+      "sequence": 8,
+      "timestamp": "2026-12-30T10:25:10+05:30",
+      "caption": "Truck [T-701] exits Main Gate.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 77
+      }
+    },
+    {
+      "sequence": 9,
+      "timestamp": "2026-12-30T10:25:20+05:30",
+      "caption": "Truck [T-701] enters Main Gate. Truck [T-702] arrives at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 76
+      }
+    },
+    {
+      "sequence": 10,
+      "timestamp": "2026-12-30T10:25:30+05:30",
+      "caption": "No vehicles visible at Perimeter.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 75
+      }
+    },
+    {
+      "sequence": 11,
+      "timestamp": "2026-12-30T10:25:40+05:30",
+      "caption": "Truck [T-701] is parked at Garage. Truck [T-702] stands at Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 74
+      }
+    },
+    {
+      "sequence": 12,
+      "timestamp": "2026-12-30T10:25:50+05:30",
+      "caption": "A silver truck is parked at Parking. Truck [T-703] is parked at Garage.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 73
+      }
+    },
+    {
+      "sequence": 13,
+      "timestamp": "2026-12-30T10:26:00+05:30",
+      "caption": "Truck [T-701] exits Main Gate. A green truck [T-704] enters Main Gate.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 72
+      }
+    }
+  ]
+}

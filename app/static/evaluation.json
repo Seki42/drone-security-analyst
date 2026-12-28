@@ -1,0 +1,83 @@
+{
+  "measured_at": "2026-12-28T16:20:57+00:00",
+  "environment": "Windows AMD64 / Python 3.12.10",
+  "passes": 5,
+  "original": {
+    "scenarios": 3,
+    "frames": 28,
+    "fingerprint": "b5190a8c70bda89c0365124cab78e94ac74e1611b89f0b3a3d678a58b8c4ff6d",
+    "stateless": {
+      "episodes": 3,
+      "emitted": 11,
+      "on_time": 3,
+      "late": 0,
+      "early": 2,
+      "duplicate": 5,
+      "false": 1,
+      "missed": 0,
+      "cited": 11,
+      "visit_tracks": 2,
+      "correct_visits": 0,
+      "samples": 140,
+      "mean_ms": 0.0869,
+      "median_ms": 0.0851,
+      "p95_ms": 0.1415
+    },
+    "contextual": {
+      "episodes": 3,
+      "emitted": 3,
+      "on_time": 3,
+      "late": 0,
+      "early": 0,
+      "duplicate": 0,
+      "false": 0,
+      "missed": 0,
+      "cited": 3,
+      "visit_tracks": 2,
+      "correct_visits": 2,
+      "samples": 140,
+      "mean_ms": 8.1001,
+      "median_ms": 7.9341,
+      "p95_ms": 9.5132
+    }
+  },
+  "holdout": {
+    "scenarios": 8,
+    "frames": 76,
+    "fingerprint": "7250655a9e71b52fde266808dbb7caf957eabf9d8fbe60a11eab0283ad8f1cbf",
+    "stateless": {
+      "episodes": 16,
+      "emitted": 49,
+      "on_time": 14,
+      "late": 1,
+      "early": 12,
+      "duplicate": 11,
+      "false": 11,
+      "missed": 1,
+      "cited": 49,
+      "visit_tracks": 6,
+      "correct_visits": 2,
+      "samples": 380,
+      "mean_ms": 0.0894,
+      "median_ms": 0.0876,
+      "p95_ms": 0.1511
+    },
+    "contextual": {
+      "episodes": 16,
+      "emitted": 15,
+      "on_time": 14,
+      "late": 1,
+      "early": 0,
+      "duplicate": 0,
+      "false": 0,
+      "missed": 1,
+      "cited": 15,
+      "visit_tracks": 6,
+      "correct_visits": 6,
+      "samples": 380,
+      "mean_ms": 8.3275,
+      "median_ms": 7.9806,
+      "p95_ms": 10.6701
+    }
+  }
+}

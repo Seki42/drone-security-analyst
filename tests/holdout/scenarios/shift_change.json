@@ -1,0 +1,117 @@
+{
+  "scenario_id": "shift_change",
+  "title": "UTC input at local shift boundaries",
+  "description": "UTC input at local shift boundaries at a fictional logistics property.",
+  "property_timezone": "Asia/Kolkata",
+  "source": "synthetic_holdout_text_frames",
+  "frames": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-30T16:29:50+00:00",
+      "caption": "Person [K-84] remains standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Parking",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 84
+      }
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-30T16:30:00+00:00",
+      "caption": "Person [K-84] remains standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Parking",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 83
+      }
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-30T16:30:15+00:00",
+      "caption": "Person [K-84] remains standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Parking",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 82
+      }
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-30T16:30:30+00:00",
+      "caption": "Person [K-84] remains standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Parking",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 81
+      }
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-30T16:30:50+00:00",
+      "caption": "Person [K-84] remains standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Parking",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 80
+      }
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-30T16:31:00+00:00",
+      "caption": "Person [K-84] exits Main Gate.",
+      "telemetry": {
+        "drone_zone": "Parking",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 79
+      }
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-12-31T00:29:30+00:00",
+      "caption": "Person [K-84] remains standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Parking",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 78
+      }
+    },
+    {
+      "sequence": 8,
+      "timestamp": "2026-12-31T00:29:45+00:00",
+      "caption": "Person [K-84] remains standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Parking",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 77
+      }
+    },
+    {
+      "sequence": 9,
+      "timestamp": "2026-12-31T00:30:00+00:00",
+      "caption": "Person [K-84] remains standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Parking",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 76
+      }
+    }
+  ]
+}

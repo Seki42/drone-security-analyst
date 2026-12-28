@@ -1,0 +1,105 @@
+{
+  "scenario_id": "uncertain",
+  "title": "Uncertain captions and conflicting labels",
+  "description": "Uncertain captions and conflicting labels at a fictional logistics property.",
+  "property_timezone": "Asia/Kolkata",
+  "source": "synthetic_holdout_text_frames",
+  "frames": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-30T02:00:00+05:30",
+      "caption": "No smoke is visible in Garage. A person stands at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 84
+      }
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-30T02:00:15+05:30",
+      "caption": "A person stands at Main Gate. Possible smoke at Parking.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 83
+      }
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-30T02:00:30+05:30",
+      "caption": "Person [N-5] stands at Main Gate. Smoke might be present at Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 82
+      }
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-30T02:00:45+05:30",
+      "caption": "Person [N-5] stands at Main Gate. Person [N-5] walks at Parking.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 81
+      }
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-30T02:01:00+05:30",
+      "caption": "Person [N-5] stands at Main Gate. A sign reads smoke at Parking.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 80
+      }
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-30T02:01:15+05:30",
+      "caption": "No people at Main Gate. An unconfirmed report of smoke near Garage.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 79
+      }
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-12-30T02:01:30+05:30",
+      "caption": "A faint cloud resembling smoke is visible near Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 78
+      }
+    },
+    {
+      "sequence": 8,
+      "timestamp": "2026-12-30T02:01:45+05:30",
+      "caption": "Is there smoke at Parking?",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 77
+      }
+    }
+  ]
+}

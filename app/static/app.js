@@ -24,6 +24,7 @@ const recordStatus = alert => alert.status === 'active' ? 'Active' : ended(alert
 const sessionKey = 'drone-run';
 let run, scenarios, reviewing = null, playing = false, busy = false, timer, view = 'surveillance';
 let archiveRevision = 0, detailRevision = 0, answerRevision = 0, filters = {}, shown = 0;
+let composed = null, composing = false, summaryRevision = 0;
 function offset() {
   const minutes = run.offset_minutes;
   return (minutes < 0 ? '-' : '+') + pad(Math.floor(Math.abs(minutes)/60)) + ':' + pad(Math.abs(minutes)%60);
@@ -74,6 +75,7 @@ function controls() {
   }
   $('step').disabled = busy || done;
   $('reset').disabled = $('add').disabled = busy;
+  $('compose').disabled = busy || composing;
   $('speed').disabled = !run.fixture_frame_count;
   $('status').textContent = reviewing?'Review':playing?'Playing':!run.cursor?'Ready':done?'Indexed':'Paused';
   $('status').className = 'status ' + (reviewing?'review':playing?'playing':'');
@@ -86,6 +88,11 @@ async function fresh(scenario) {
 }
 async function sync(id) {
   const data = await api(path('dashboard',id));
+  if (run?.run_id !== id || run.cursor !== data.cursor) {
+    summaryRevision++;
+    composed = null;
+    composing = false;
+  }
   if (run?.run_id !== id) {
     reviewing = null;
     filters = {};
@@ -100,6 +107,10 @@ async function sync(id) {
     $('results').replaceChildren();
   }
   run = data;
+  $('question').placeholder = run.ai_enabled ? 'Ask about synthetic evidence · AI assisted…' : 'Ask about objects, visits or alerts…';
+  $('question').title = run.ai_enabled ?
+    'Synthetic questions only. Groq may interpret conversational wording. Answers come from this run.' :
+    'Search processed evidence with local rules.';
   const incident = $('detail').dataset.incident;
   if ($('detail').open && incident && run.alerts.some(a=>a.alert_id===incident)) incidentDetail(incident);
   sessionStorage.setItem(sessionKey,id);
@@ -169,13 +180,45 @@ function redraw() {
     renderInsights();
     renderTimeline();
   } else if (view === 'intelligence') {
-    $('summary').textContent = run.summary.summary;
-    $('summary-refs').replaceChildren(...references(run.summary.evidence));
-    $('summary-refs').parentElement.hidden = !run.cursor;
+    renderSummary();
     renderEvents();
   } else {
     $('timezone').textContent = run.property_timezone + ' · UTC' + offset();
     archive(false);
+  }
+}
+function showOrigin(id,source) {
+  const labels = {ai_composed:'AI-composed · verified facts',ai_interpreted:'AI-interpreted · local evidence',
+    deterministic:'Rule-based',fallback:'Rule-based · AI fallback'};
+  $(id).textContent = labels[source] || '';
+  $(id).dataset.ai = String(source === 'ai_composed' || source === 'ai_interpreted');
+}
+function renderSummary() {
+  const result = composed || run.summary;
+  $('summary').textContent = result.summary;
+  $('summary-refs').replaceChildren(...references(result.evidence));
+  $('summary-refs').parentElement.hidden = !run.cursor;
+  $('compose').hidden = !run.ai_enabled || !run.cursor || result.source === 'ai_composed';
+  $('compose').disabled = composing || busy;
+  $('compose').textContent = composing ? 'Composing…' : 'Generate AI summary';
+  showOrigin('summary-source',run.cursor ? result.source || 'deterministic' : '');
+}
+async function composeSummary() {
+  if (!run?.cursor || composing || busy) return;
+  pause();
+  composing = true;
+  const revision = ++summaryRevision;
+  renderSummary();
+  try {
+    const result = await api(path('summary'),{});
+    if (revision === summaryRevision && result.cursor === run.cursor) composed = result;
+  } catch {
+    if (revision === summaryRevision) composed = {...run.summary,source:'fallback'};
+  } finally {
+    if (revision === summaryRevision) {
+      composing = false;
+      renderSummary();
+    }
   }
 }
 function showFrame(frame) {
@@ -481,12 +524,14 @@ function hideAnswer() {
 }
 function openAnswer(title) {
   $('answer-heading').textContent=title;
+  showOrigin('answer-source','');
   $('answer').hidden=false;
   $('examples').setAttribute('aria-expanded','true');
   $('reply').replaceChildren();
   const vehicle = run?.tracks.find(t=>['truck','car','vehicle'].includes(t.object_type));
   const samples = ['What objects were seen?', 'What alerts were raised?', 'Summary'];
   if (vehicle) samples.push('How many visits for '+vehicle.track_id+'?');
+  if (run?.ai_enabled) samples.push('Are any warnings still open?');
   $('suggestions').replaceChildren(...samples.map(text=>button(text,'',()=>{$('question').value=text;ask();})));
 }
 async function ask(interval = null) {
@@ -499,6 +544,12 @@ async function ask(interval = null) {
   try {
     const result = await api(path('ask'),{question,...interval});
     if (revision !== answerRevision) return;
+    showOrigin('answer-source',result.source);
+    if (result.intent === 'summary' && result.cursor === run.cursor && result.source === 'ai_composed') {
+      composed = {...result,summary:result.answer};
+      renderSummary();
+    }
+    if (result.cursor && !interval) $('answer-heading').textContent = 'Analyst · '+frameName(result.cursor);
     $('reply').replaceChildren(el('p','',result.answer));
     if (result.evidence.length) $('reply').append(evidence(result.evidence));
   } catch(error) {
@@ -590,6 +641,7 @@ $('interval').onclick=()=>{
   ask({start:filters.start,end:filters.end});
 };
 $('ask').onsubmit=e=>{e.preventDefault();ask();};
+$('compose').onclick=composeSummary;
 $('examples').onclick=()=>{if ($('answer').hidden)openAnswer('Suggested questions');else hideAnswer();};
 $('answer').querySelector('.close').onclick=hideAnswer;
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && !document.querySelector('dialog[open]')) hideAnswer();});

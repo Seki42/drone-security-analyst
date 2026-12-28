@@ -1,0 +1,105 @@
+{
+  "scenario_id": "caption_shift",
+  "title": "Smoke reports in varied language",
+  "description": "Smoke reports in varied language at a fictional logistics property.",
+  "property_timezone": "Asia/Kolkata",
+  "source": "synthetic_holdout_text_frames",
+  "frames": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-30T17:03:00+05:30",
+      "caption": "Smoke hangs over the Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 84
+      }
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-30T17:03:10+05:30",
+      "caption": "Smoke is visible at Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 83
+      }
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-30T17:03:20+05:30",
+      "caption": "Smoke has cleared at Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 82
+      }
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-30T17:03:30+05:30",
+      "caption": "A ribbon of smoke rises at Garage.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 81
+      }
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-30T17:03:40+05:30",
+      "caption": "Smoke spreads through Garage.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 80
+      }
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-30T17:03:50+05:30",
+      "caption": "No smoke visible at Garage.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 79
+      }
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-12-30T17:04:00+05:30",
+      "caption": "White smoke is visible near Parking.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 78
+      }
+    },
+    {
+      "sequence": 8,
+      "timestamp": "2026-12-30T17:04:10+05:30",
+      "caption": "Smoke has cleared at Parking.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 77
+      }
+    }
+  ]
+}

@@ -8,16 +8,18 @@ from fastapi import FastAPI, HTTPException, Path as ApiPath, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from app.agent import FrameConflict, process_next_frame
 from app.extractor import ZONES
+from app.intelligence import Intelligence
 from app.policy import LOITER_SECONDS, PROPERTY_TIMES
 from app.models import (
     MAX_BODY_BYTES, MAX_FRAMES, CustomFrameRequest, ObjectType, QuestionRequest, RunRequest, StepRequest,
     parse_timestamp, utc_key,
 )
-from app.query import ask, summary
+from app.query import summary
 from app.scenarios import load_scenarios, scenario_metadata
 from app.storage import MissingRun, RunLimitReached, Storage, frame_changes, get_frame, get_memory, get_run, history
 
@@ -74,7 +76,8 @@ class LimitRequestBody:
         await self.app(scope, read_body, send)
 
 
-def create_app(*, data_dir: Path | None = None, scenario_dir: Path = ROOT / 'scenarios') -> FastAPI:
+def create_app(*, data_dir: Path | None = None, scenario_dir: Path = ROOT / 'scenarios',
+               groq_key: str = '') -> FastAPI:
     directory = data_dir if data_dir is not None else Path(os.environ.get('DATA_DIR', ROOT / 'data'))
     storage = Storage(directory / 'drone_security.sqlite3')
 
@@ -93,6 +96,7 @@ def create_app(*, data_dir: Path | None = None, scenario_dir: Path = ROOT / 'sce
         lifespan=lifespan,
     )
     app.add_middleware(LimitRequestBody)
+    app.state.intelligence = Intelligence(groq_key.strip())
     app.mount('/static', StaticFiles(directory=APP_DIR / 'static'), name='static')
 
     @app.exception_handler(RequestValidationError)
@@ -172,6 +176,7 @@ def create_app(*, data_dir: Path | None = None, scenario_dir: Path = ROOT / 'sce
                 'zones': list(ZONES.values()), 'loiter_seconds': LOITER_SECONDS,
                 'offset_minutes': int(zone.utcoffset(None).total_seconds() / 60),
                 'max_frames': MAX_FRAMES,
+                'ai_enabled': app.state.intelligence.enabled,
             }
 
     @app.get('/api/runs/{run_id}/alerts')
@@ -186,11 +191,22 @@ def create_app(*, data_dir: Path | None = None, scenario_dir: Path = ROOT / 'sce
         with storage.snapshot(run_id) as (connection, _):
             return summary(*history(connection, run_id))
 
+    def processed_evidence(run_id):
+        with storage.snapshot(run_id) as (connection, run):
+            return (run_id, run['cursor']), *history(connection, run_id)
+
+    @app.post('/api/runs/{run_id}/summary')
+    async def compose_summary(run_id: RunId):
+        snapshot, events, alerts = await run_in_threadpool(processed_evidence, run_id)
+        result = await app.state.intelligence.summarize(snapshot, events, alerts)
+        return {**result, 'cursor': snapshot[1]}
+
     @app.post('/api/runs/{run_id}/ask')
-    def ask_question(run_id: RunId, body: QuestionRequest):
+    async def ask_question(run_id: RunId, body: QuestionRequest):
         start, end = time_range(body.start, body.end)
-        with storage.snapshot(run_id) as (connection, _):
-            return ask(body.question, *history(connection, run_id), start=start, end=end)
+        snapshot, events, alerts = await run_in_threadpool(processed_evidence, run_id)
+        result = await app.state.intelligence.answer(snapshot, body.question, events, alerts, start, end)
+        return {**result, 'cursor': snapshot[1]}
 
     @app.post('/api/runs/{run_id}/step')
     def step(run_id: RunId, body: StepRequest):
@@ -227,7 +243,7 @@ def create_app(*, data_dir: Path | None = None, scenario_dir: Path = ROOT / 'sce
     return app
 
 
-app = create_app()
+app = create_app(groq_key=os.getenv('GROQ_API_KEY', ''))
 
 
 if __name__ == '__main__':

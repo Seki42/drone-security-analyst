@@ -39,18 +39,24 @@ def stateless(frame: FixtureFrame, property_timezone: str) -> tuple[list[dict], 
     return alerts, sightings
 
 
-def evaluate(scenario: Scenario, storage: Storage, scenarios: dict[str, Scenario]):
+def evaluate(scenario: Scenario, storage: Storage, scenarios: dict[str, Scenario], *, samples=None):
     run = storage.create_run(scenario)
     baseline, contextual = [], []
     sightings = Counter()
     elapsed = 0.0
     for frame in scenario.frames:
+        cue_start = perf_counter()
         alerts, trucks = stateless(frame, scenario.property_timezone)
+        cue_elapsed = perf_counter() - cue_start
         baseline.extend(alerts)
         sightings.update(trucks)
         started = perf_counter()
         result = process_next_frame(storage, scenarios, run['run_id'], frame.sequence - 1)
-        elapsed += perf_counter() - started
+        duration = perf_counter() - started
+        elapsed += duration
+        if samples is not None:
+            samples['stateless'].append(cue_elapsed)
+            samples['contextual'].append(duration)
         stored = result['frame']
         assert stored['sequence'] == frame.sequence and stored['caption'] == frame.caption
         assert stored['timestamp'] == frame.timestamp.isoformat()

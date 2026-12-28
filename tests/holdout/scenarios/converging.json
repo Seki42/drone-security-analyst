@@ -1,0 +1,81 @@
+{
+  "scenario_id": "converging",
+  "title": "Simultaneous incidents across midnight",
+  "description": "Simultaneous incidents across midnight at a fictional logistics property.",
+  "property_timezone": "Asia/Kolkata",
+  "source": "synthetic_holdout_text_frames",
+  "frames": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-30T23:59:30+05:30",
+      "caption": "Person [J-11] stands at Main Gate. A pedestrian [J-12] waits at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Perimeter",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 28
+      }
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-30T23:59:40+05:30",
+      "caption": "Person [J-11] stands at Main Gate. A pedestrian [J-12] waits at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Perimeter",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 25
+      }
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-30T23:59:50+05:30",
+      "caption": "Person [J-11] stands at Main Gate. A pedestrian [J-12] waits at Main Gate. Smoke is visible at Loading Bay. Smoke rises at Garage.",
+      "telemetry": {
+        "drone_zone": "Perimeter",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 21
+      }
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-31T00:00:00+05:30",
+      "caption": "Person [J-11] stands at Main Gate. A pedestrian [J-12] waits at Main Gate. Smoke is visible at Loading Bay. Smoke rises at Garage.",
+      "telemetry": {
+        "drone_zone": "Perimeter",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 20
+      }
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-31T00:00:10+05:30",
+      "caption": "Person [J-11] leaves Main Gate. Person [J-12] stands at Main Gate. Smoke is visible near Garage.",
+      "telemetry": {
+        "drone_zone": "Perimeter",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 23
+      }
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-31T00:00:20+05:30",
+      "caption": "Person [J-12] exits Main Gate. No smoke is visible.",
+      "telemetry": {
+        "drone_zone": "Perimeter",
+        "altitude_m": 24,
+        "speed_mps": 1,
+        "heading_deg": 150,
+        "battery_pct": 26
+      }
+    }
+  ]
+}

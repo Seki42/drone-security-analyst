@@ -1,0 +1,170 @@
+{
+  "broken_watch": {
+    "episodes": [
+      {
+        "rule": "R1",
+        "track": "H-61",
+        "zone": "Main Gate",
+        "first": 6,
+        "trigger": 8,
+        "last": 9
+      }
+    ]
+  },
+  "converging": {
+    "episodes": [
+      {
+        "rule": "R1",
+        "track": "J-11",
+        "zone": "Main Gate",
+        "first": 1,
+        "trigger": 4,
+        "last": 4
+      },
+      {
+        "rule": "R1",
+        "track": "J-12",
+        "zone": "Main Gate",
+        "first": 1,
+        "trigger": 4,
+        "last": 5
+      },
+      {
+        "rule": "R4",
+        "track": null,
+        "zone": "Loading Bay",
+        "first": 3,
+        "trigger": 3,
+        "last": 4
+      },
+      {
+        "rule": "R4",
+        "track": null,
+        "zone": "Garage",
+        "first": 3,
+        "trigger": 3,
+        "last": 5
+      },
+      {
+        "rule": "R3",
+        "track": null,
+        "zone": "Perimeter",
+        "first": 4,
+        "trigger": 4,
+        "last": 5
+      }
+    ]
+  },
+  "returning_trucks": {
+    "episodes": [],
+    "truck_visits": {
+      "T-701": 3,
+      "T-702": 2,
+      "T-703": 0,
+      "T-704": 1
+    }
+  },
+  "uncertain": {
+    "episodes": []
+  },
+  "battery_cycle": {
+    "episodes": [
+      {
+        "rule": "R3",
+        "track": null,
+        "zone": "Garage",
+        "first": 3,
+        "trigger": 3,
+        "last": 8
+      },
+      {
+        "rule": "R3",
+        "track": null,
+        "zone": "Garage",
+        "first": 10,
+        "trigger": 10,
+        "last": 11
+      },
+      {
+        "rule": "R3",
+        "track": null,
+        "zone": "Garage",
+        "first": 14,
+        "trigger": 14,
+        "last": 14
+      }
+    ]
+  },
+  "shift_change": {
+    "episodes": [
+      {
+        "rule": "R1",
+        "track": "K-84",
+        "zone": "Main Gate",
+        "first": 2,
+        "trigger": 4,
+        "last": 5
+      }
+    ]
+  },
+  "caption_shift": {
+    "episodes": [
+      {
+        "rule": "R4",
+        "track": null,
+        "zone": "Loading Bay",
+        "first": 1,
+        "trigger": 1,
+        "last": 2
+      },
+      {
+        "rule": "R4",
+        "track": null,
+        "zone": "Garage",
+        "first": 4,
+        "trigger": 4,
+        "last": 5
+      },
+      {
+        "rule": "R4",
+        "track": null,
+        "zone": "Parking",
+        "first": 7,
+        "trigger": 7,
+        "last": 7
+      }
+    ]
+  },
+  "handover": {
+    "episodes": [
+      {
+        "rule": "R4",
+        "track": null,
+        "zone": "Parking",
+        "first": 1,
+        "trigger": 1,
+        "last": 2
+      },
+      {
+        "rule": "R4",
+        "track": null,
+        "zone": "Parking",
+        "first": 4,
+        "trigger": 4,
+        "last": 5
+      },
+      {
+        "rule": "R1",
+        "track": "Q-8",
+        "zone": "Main Gate",
+        "first": 4,
+        "trigger": 6,
+        "last": 6
+      }
+    ],
+    "truck_visits": {
+      "BX-1": 1,
+      "BX-2": 1
+    }
+  }
+}
