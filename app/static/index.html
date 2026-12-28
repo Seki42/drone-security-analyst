@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Drone Security Analyst</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Drone Security Analyst</div>
+  <nav aria-label="Workspace">
+    <button data-tab="surveillance" aria-current="page" data-icon="camera">Surveillance</button>
+    <button data-tab="intelligence" data-icon="pulse">Intelligence<span id="alert-count" hidden></span></button>
+    <button data-tab="archive" data-icon="stack">Archive</button>
+  </nav>
+  <div class="scenario">
+    <span class="simulation" title="Synthetic caption and telemetry simulation">Simulation</span>
+    <select id="scenario" aria-label="Scenario" disabled><option>Loading…</option></select>
+  </div>
+</header>
+<main>
+  <div id="error" role="alert" hidden><span></span><button id="retry">Retry</button></div>
+  <div id="loading" role="status">Loading simulation…</div>
+  <section id="surveillance" aria-label="Surveillance" hidden>
+    <div class="mission">
+      <section class="panel monitor" aria-label="Simulated site">
+        <div class="scene" id="scene">
+          <canvas id="site" aria-label="Schematic of the fictional warehouse site"></canvas>
+          <div class="hud"><span class="status" id="status"></span><span>Site simulation</span><time id="clock"></time></div>
+          <div id="zones"></div>
+          <div class="caption"><button id="frame" title="Inspect frame"></button><span id="caption"></span></div>
+        </div>
+        <div id="telemetry"></div>
+        <div class="transport">
+          <button id="play" class="primary" data-icon="play">Start</button>
+          <button id="step" aria-label="Process next frame" title="Process next frame" data-icon="step">Step</button>
+          <button id="reset" title="Reset to a fresh run" data-icon="reset">Reset</button>
+          <select aria-label="Replay speed" id="speed" title="Compressed replay speed">
+            <option value=".5">0.5×</option><option selected value="1">1×</option>
+            <option value="2">2×</option><option value="4">4×</option>
+          </select>
+          <span id="progress"></span>
+          <button id="add" data-icon="plus">Add frame</button>
+        </div>
+        <div class="scrubber">
+          <div id="rail" aria-label="Processed frame timeline"></div>
+          <div class="scale"><span id="first-time"></span><span id="compression">Compressed replay</span><span id="last-time"></span></div>
+        </div>
+      </section>
+      <aside class="panel agent">
+        <div class="bar"><h2 data-icon="pulse">Agent intelligence</h2><button data-go="intelligence" class="icon" title="Open Intelligence" aria-label="Open Intelligence" data-icon="expand"></button></div>
+        <div id="insights"></div>
+        <div class="observations"><div class="bar"><h3 id="objects-title">Observations</h3><button id="latest" class="link" hidden>Return to latest</button></div><div id="objects"></div></div>
+      </aside>
+    </div>
+    <section class="panel timeline">
+      <div class="bar"><h2 data-icon="timeline">Activity timeline</h2><button class="link" data-go="intelligence">View all <span aria-hidden="true">→</span></button></div>
+      <div id="recent"></div>
+    </section>
+  </section>
+  <section id="intelligence" aria-label="Intelligence" hidden>
+    <div class="heading"><h1>Intelligence</h1><button class="secondary-play"></button></div>
+    <div class="panel summary"><h2 data-icon="pulse">Session summary</h2><p id="summary"></p><details><summary>Source frames</summary><div class="refs" id="summary-refs"></div></details></div>
+    <div class="panel">
+      <div class="bar filters">
+        <h2>Activity & incidents</h2>
+        <input id="event-search" type="search" placeholder="Search events, tracks, zones" aria-label="Search intelligence" maxlength="160">
+        <select id="kind" aria-label="Filter activity"><option value="all">All events</option><option value="active">Active alerts</option><option value="closed">Ended alerts</option><option value="activity">Activity only</option><option value="WARNING">Warning</option><option value="HIGH">High</option></select>
+      </div>
+      <div id="event-list"></div>
+    </div>
+  </section>
+  <section id="archive" aria-label="Archive" hidden>
+    <div class="heading"><h1>Frame archive</h1><span id="timezone"></span><button class="secondary-play"></button></div>
+    <form id="filters" class="panel filters">
+      <label>Object or track ID<input name="object" placeholder="Type, descriptor or ID" maxlength="160"></label>
+      <label>Caption contains<input name="q" placeholder="Search original text" maxlength="160"></label>
+      <label>From<input name="start" type="datetime-local" step="1"></label>
+      <label>Through<input name="end" type="datetime-local" step="1"></label>
+      <button class="primary" data-icon="search">Apply</button><button type="reset">Clear</button>
+    </form>
+    <div class="archive-meta"><div id="archive-status" role="status"></div><button class="link" id="interval" hidden>Ask about this time range</button></div>
+    <div id="results" class="panel"></div>
+    <button id="more" hidden>Load more frames</button>
+  </section>
+</main>
+<footer>
+  <div id="answer" class="panel" hidden>
+    <div class="bar"><h2 id="answer-heading">Ask analyst</h2><button class="icon close" data-icon="close" title="Close answer" aria-label="Close answer"></button></div>
+    <div id="reply" role="status"></div><div id="suggestions"></div>
+  </div>
+  <form id="ask">
+    <label for="question" data-icon="analyst">Ask analyst</label>
+    <input id="question" maxlength="300" placeholder="Ask about objects, visits or alerts…" autocomplete="off" required>
+    <button type="button" id="examples" class="link" aria-expanded="false">Examples</button>
+    <button class="primary icon" id="send" aria-label="Ask analyst" data-icon="send"></button>
+  </form>
+</footer>
+<dialog id="detail" aria-labelledby="detail-heading">
+  <div class="bar"><h2 id="detail-heading"></h2><button class="icon close" data-icon="close" aria-label="Close details"></button></div>
+  <div id="detail-body"></div>
+</dialog>
+<dialog id="custom" aria-labelledby="custom-heading">
+  <div class="bar"><h2 id="custom-heading">Add synthetic frame</h2><button class="icon close" data-icon="close" aria-label="Close form"></button></div>
+  <form id="custom-form">
+    <p id="mode"></p>
+    <label>Timestamp with UTC offset<input name="timestamp" required maxlength="40" spellcheck="false"></label>
+    <label>Frame description<textarea name="caption" rows="3" maxlength="2000" placeholder="Describe a synthetic object, action and zone" required></textarea></label>
+    <div class="numbers">
+      <label>Drone zone<select name="drone_zone"></select></label>
+      <label>Altitude (m)<input name="altitude_m" type="number" required min="0" max="1000" step="any"></label>
+      <label>Speed (m/s)<input name="speed_mps" type="number" required min="0" max="150" step="any"></label>
+      <label>Heading (°)<input name="heading_deg" type="number" required min="0" max="359.999999" step="any"></label>
+      <label>Battery (%)<input name="battery_pct" type="number" required min="0" max="100" step="any"></label>
+    </div>
+    <div id="form-error" role="alert"></div>
+    <button class="primary" id="submit-frame">Process frame</button>
+  </form>
+</dialog>
+</body>
+</html>

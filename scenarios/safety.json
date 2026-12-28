@@ -1,0 +1,93 @@
+{
+  "scenario_id": "safety",
+  "title": "Safety monitoring",
+  "description": "Observe a potential smoke episode and independent low-battery episode with a recovery.",
+  "property_timezone": "Asia/Kolkata",
+  "source": "original_synthetic_text_frames",
+  "frames": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-28T16:00:00+05:30",
+      "caption": "No smoke visible at Loading Bay. A car [V-401] is parked at Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 28,
+        "speed_mps": 2,
+        "heading_deg": 90,
+        "battery_pct": 24
+      }
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-28T16:00:10+05:30",
+      "caption": "Smoke is visible at Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 28,
+        "speed_mps": 0,
+        "heading_deg": 90,
+        "battery_pct": 23
+      }
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-28T16:00:20+05:30",
+      "caption": "Smoke remains visible at Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 28,
+        "speed_mps": 0,
+        "heading_deg": 90,
+        "battery_pct": 20
+      }
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-28T16:00:30+05:30",
+      "caption": "Smoke remains visible at Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 28,
+        "speed_mps": 0,
+        "heading_deg": 90,
+        "battery_pct": 18
+      }
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-28T16:00:40+05:30",
+      "caption": "Smoke has cleared at Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 28,
+        "speed_mps": 0,
+        "heading_deg": 90,
+        "battery_pct": 19
+      }
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-28T16:00:50+05:30",
+      "caption": "No smoke visible at Loading Bay.",
+      "telemetry": {
+        "drone_zone": "Loading Bay",
+        "altitude_m": 25,
+        "speed_mps": 2,
+        "heading_deg": 90,
+        "battery_pct": 24
+      }
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-12-28T16:01:00+05:30",
+      "caption": "No objects visible at Garage.",
+      "telemetry": {
+        "drone_zone": "Garage",
+        "altitude_m": 7,
+        "speed_mps": 1,
+        "heading_deg": 90,
+        "battery_pct": 27
+      }
+    }
+  ]
+}

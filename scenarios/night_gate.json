@@ -1,0 +1,117 @@
+{
+  "scenario_id": "night_gate",
+  "title": "Night gate",
+  "description": "Distinguish a brief passerby from sustained after-hours presence spanning midnight.",
+  "property_timezone": "Asia/Kolkata",
+  "source": "original_synthetic_text_frames",
+  "frames": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-28T23:58:20+05:30",
+      "caption": "A person [P-301] walks at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Perimeter",
+        "altitude_m": 20,
+        "speed_mps": 1,
+        "heading_deg": 90,
+        "battery_pct": 89
+      }
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-28T23:58:30+05:30",
+      "caption": "Person [P-301] exits Main Gate.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 20,
+        "speed_mps": 0,
+        "heading_deg": 90,
+        "battery_pct": 88
+      }
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-28T23:58:40+05:30",
+      "caption": "No people visible at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 20,
+        "speed_mps": 0,
+        "heading_deg": 90,
+        "battery_pct": 87
+      }
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-28T23:59:45+05:30",
+      "caption": "A person [P-302] is standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 18,
+        "speed_mps": 0,
+        "heading_deg": 180,
+        "battery_pct": 86
+      }
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-29T00:00:00+05:30",
+      "caption": "Person [P-302] remains standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 18,
+        "speed_mps": 0,
+        "heading_deg": 180,
+        "battery_pct": 85
+      }
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-29T00:00:15+05:30",
+      "caption": "Person [P-302] remains standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 18,
+        "speed_mps": 0,
+        "heading_deg": 180,
+        "battery_pct": 84
+      }
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-12-29T00:00:30+05:30",
+      "caption": "Person [P-302] remains standing at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 18,
+        "speed_mps": 0,
+        "heading_deg": 180,
+        "battery_pct": 83
+      }
+    },
+    {
+      "sequence": 8,
+      "timestamp": "2026-12-29T00:00:45+05:30",
+      "caption": "Person [P-302] exits Main Gate.",
+      "telemetry": {
+        "drone_zone": "Main Gate",
+        "altitude_m": 18,
+        "speed_mps": 0,
+        "heading_deg": 180,
+        "battery_pct": 82
+      }
+    },
+    {
+      "sequence": 9,
+      "timestamp": "2026-12-29T00:00:55+05:30",
+      "caption": "No people visible at Main Gate.",
+      "telemetry": {
+        "drone_zone": "Perimeter",
+        "altitude_m": 20,
+        "speed_mps": 3,
+        "heading_deg": 120,
+        "battery_pct": 81
+      }
+    }
+  ]
+}

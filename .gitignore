@@ -1,0 +1,28 @@
+# Runtime and environment files
+/.venv*/
+/.python/
+/.python-installer.exe
+/.python-install*.log
+/data/
+*.sqlite*
+*.db
+*.db-*
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Private planning kit and assignment material
+/AGENTS.md
+/ARCHITECTURE.md
+/CODEX_MASTER_PROMPT.md
+/DEPLOYMENT.md
+/PROCESS_LOG.md
+/PRODUCT_SPEC.md
+/REPORT_OUTLINE.md
+/START_HERE.md
+/TEST_PLAN.md
+/UI_SPEC.md
+/WALKTHROUGH.md
+*.pdf

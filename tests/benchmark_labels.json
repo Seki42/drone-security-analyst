@@ -1,0 +1,18 @@
+{
+  "night_gate": {
+    "episodes": [
+      {"rule": "R1", "track": "P-302", "zone": "Main Gate", "first": 4, "trigger": 6, "last": 7}
+    ],
+    "brief_tracks": ["P-301"]
+  },
+  "routine": {
+    "episodes": [],
+    "truck_visits": {"V-101": 2, "V-102": 1}
+  },
+  "safety": {
+    "episodes": [
+      {"rule": "R4", "track": null, "zone": "Loading Bay", "first": 2, "trigger": 2, "last": 4},
+      {"rule": "R3", "track": null, "zone": "Loading Bay", "first": 3, "trigger": 3, "last": 6}
+    ]
+  }
+}
